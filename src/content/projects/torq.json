@@ -1,6 +1,6 @@
 {
   "slug": "torq",
-  "title": "TorQ",
+  "title": "TorQ: a garage robot that answers car-repair questions",
   "lane": "hardware",
   "tier": "featured",
   "order": 1,
@@ -15,6 +15,7 @@
   "specs": {
     "Role": "Electronics, wiring and all of the current software: Claude tool loop, speech in and out, body service, drive firmware, dashboard and tests",
     "Team": "Four people. Diya and Spatika wrote the first version of the software. Zach designed and built the enclosure. I did the hardware and the code it runs now.",
+    "Class": "Design Studio with Aiden Choppra, ATLAS Creative Technology and Design",
     "Started": "September 2026",
     "Models": "Claude Haiku 5.5 at low effort and Claude Sonnet 5.5 at medium effort, through the Anthropic API",
     "Stack": "Python, asyncio, aiohttp, WebSockets, Anthropic SDK, faster-whisper, Piper, C++ firmware, pytest",
@@ -246,7 +247,7 @@
     ],
     "statsNote": "The 90 seconds is what we saw with the first version, not a logged measurement. About 1 second is Claude Haiku to first spoken words on the current build.",
     "intro": [
-      "TorQ is a small tracked robot for a home garage that answers car-repair questions out loud, so you can ask for a torque spec while your hands are on a wrench. Four of us built it over the fall of 2026: Diya and Spatika wrote the first version of the software, Zach designed and printed the enclosure, and I did the electronics and the code it runs now. I am a mechanic, and it exists because the information I need is always in a manual across the shop or on a phone I cannot touch with oily hands. A Raspberry Pi in the robot handles the microphone, speaker, camera and motors, a laptop on the same network runs the speech models and the Claude tool loop, and an Arduino stops the motors if commands stop arriving. It remembers which vehicle you are working on, drives from a browser dashboard, and starts answering about a second after you finish asking.",
+      "TorQ is a small tracked robot for a home garage that answers car-repair questions out loud, so you can ask for a torque spec while your hands are on a wrench. Four of us built it over the fall of 2026 for Design Studio, a class taught by Aiden Choppra in the ATLAS Creative Technology and Design program: Diya and Spatika wrote the first version of the software, Zach designed and printed the enclosure, and I did the electronics and the code it runs now. I am a mechanic, and it exists because the information I need is always in a manual across the shop or on a phone I cannot touch with oily hands. A Raspberry Pi in the robot handles the microphone, speaker, camera and motors, a laptop on the same network runs the speech models and the Claude tool loop, and an Arduino stops the motors if commands stop arriving. It remembers which vehicle you are working on, drives from a browser dashboard, and starts answering about a second after you finish asking.",
       "The part I want an AI/ML reader to look at is the voice assistant: speech in, a streaming tool-use loop written directly against the Anthropic SDK, and speech out. The other thing worth a minute is how the software got from a 90 second wait to about one second, which is the section called \"Then and now\"."
     ],
     "sections": [
