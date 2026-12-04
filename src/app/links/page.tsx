@@ -20,7 +20,7 @@ const links = [
   {
     name: 'Client email thread, redacted',
     href: '/bakery-forecast/client-email-thread-redacted.pdf',
-    what: 'PDF, March to May 2025',
+    what: 'PDF',
   },
 ]
 
