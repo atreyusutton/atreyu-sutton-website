@@ -22,7 +22,7 @@
     "Client": "A bakery group with six shops. Client data is under NDA.",
     "Data": "One 16-month export, 1.1M sales rows, 6 shops, 8 breakfast pastries",
     "Model": "LightGBM. Poisson objective for the mean, quantile models for P50, P75 and P90.",
-    "Validation": "Walk-forward backtest by month, October 2024 to April 2025, with a leakage test in CI",
+    "Validation": "Walk-forward backtest by month, with a leakage test in CI",
     "Stack": "Python, LightGBM, pandas, Next.js, Cloudflare Pages"
   },
   "hero": {
@@ -72,7 +72,7 @@
         "label": "on Christmas Eve, a day the model had never seen"
       }
     ],
-    "statsNote": "All from the walk-forward backtest, October 2024 to April 2025. WAPE is weighted absolute percentage error for one shop, one pastry, one day. Lower is better.",
+    "statsNote": "All from the walk-forward backtest. WAPE is weighted absolute percentage error for one shop, one pastry, one day. Lower is better.",
     "intro": [
       "Forecasting what a bakery should bake, three days ahead. The bakery sets its daily pastry quantities, called pars, by hand and changes them every few months. I built a system that forecasts how many of each breakfast pastry each shop will sell three days ahead, turns that into a bake sheet the pastry chef can edit, and reports how accurate it is and where it fails.",
       "It is a working prototype built from one 16-month data export. I presented it to the client as a first version, along with the list of data that would improve it. It is not running in production.",
@@ -214,7 +214,7 @@
               "23.7%"
             ],
             [
-              "December 2024",
+              "December",
               "44.7%",
               "32.4%",
               "28.4%"
@@ -224,7 +224,7 @@
         "images": [
           {
             "src": "/bakery-forecast/backtest.png",
-            "alt": "A section of the client page titled \"Tested on months it had never seen\": a table of error by month from October 2024 to April 2025 for two simple rules and the forecast model, and below it a comparison of the forecast's Balanced setting with what the shops actually ordered",
+            "alt": "A section of the client page titled \"Tested on months it had never seen\": a table of error by month for two simple rules and the forecast model, and below it a comparison of the forecast's Balanced setting with what the shops actually ordered",
             "width": 1600,
             "height": 1355,
             "caption": "The same results as the client sees them, by month. The lower table compares the forecast with the shops' own orders and assumes the recorded order is what was baked."
@@ -241,7 +241,7 @@
         "label": "Failures",
         "title": "Where it fails, and why",
         "body": [
-          "Holidays it has never seen. The data starts in January 2024, so the model was tested on its first Thanksgiving and its first Christmas. It was 52% low on the day before Thanksgiving and 55% low on Christmas Eve. Holiday weeks were 9% of test days but 16% of total error. Easter shows what one prior example does: the previous Easter was in the training data, and Easter Saturday 2025 was forecast within 5%, 1,445 forecast against 1,380 sold.",
+          "Holidays it has never seen. The data starts in January, so the model was tested on its first Thanksgiving and its first Christmas. It was 52% low on the day before Thanksgiving and 55% low on Christmas Eve. Holiday weeks were 9% of test days but 16% of total error. Easter shows what one prior example does: the previous Easter was in the training data, and Easter Saturday was forecast within 5%, 1,445 forecast against 1,380 sold.",
           "Sold-out days. 43% of end-of-day counts found the pastry sold out, and 66% for the top item. So sales understate demand, and a model trained on sales learns to under-bake. The model does not yet correct for sold-out days. That is the next modeling task.",
           "Promotions nobody told it about. Two unannounced promotion days sold 4x the forecast, 1,037 against 253. The spike then inflated the same-weekday lag features for the following four weeks.",
           "The noise floor. A shop sells about 17 of a given pastry a day, so even a perfect forecast of the mean would miss by about 18% WAPE. The realistic gap to close is 24% to 18%, not 24% to 0%."
@@ -250,7 +250,7 @@
         "images": [
           {
             "src": "/bakery-forecast/failure-holidays.png",
-            "alt": "Three forecast against actual bar pairs for all shops: Easter Saturday 2025 within 5%, the day before Thanksgiving 2024 52% under, and Christmas Eve 2024 55% under",
+            "alt": "Three forecast against actual bar pairs for all shops: Easter Saturday within 5%, the day before Thanksgiving 52% under, and Christmas Eve 55% under",
             "width": 1600,
             "height": 582,
             "caption": "Holiday misses, as shown to the client"
