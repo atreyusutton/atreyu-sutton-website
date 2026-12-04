@@ -226,6 +226,8 @@ export interface CaseStudySection {
   /** `two` and `three` set images side by side. Default is one per row. */
   imageLayout?: 'one' | 'two' | 'three'
   video?: CaseStudyVideo
+  /** Several short clips side by side, for phone footage shot upright. */
+  videos?: CaseStudyVideo[]
   code?: CaseStudyCode
   facts?: Record<string, string>
   cards?: CaseStudyCard[]
