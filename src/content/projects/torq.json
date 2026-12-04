@@ -43,7 +43,7 @@
       "alt": "TorQ parked under the front of the lifted 4Runner, its webcam tilted up toward the front suspension",
       "width": 1500,
       "height": 2000,
-      "caption": "Under the front end with the camera pointed up at the suspension."
+      "caption": "Low enough to drive under the 4Runner, which puts the camera where I would otherwise be lying on the floor."
     },
     {
       "src": "/torq/action/torq-low.jpg",
@@ -51,7 +51,7 @@
       "alt": "A low view of TorQ on the concrete floor with the 4Runner's chrome bumper and front tire close behind it",
       "width": 1500,
       "height": 2000,
-      "caption": "Floor level, in front of the 4Runner."
+      "caption": "It is push-to-talk for now: you hold T on the dashboard to ask, so the laptop is never far away."
     },
     {
       "src": "/torq/action/torq-hood.jpg",
@@ -59,7 +59,7 @@
       "alt": "TorQ on the floor in front of the 4Runner with the hood open",
       "width": 1500,
       "height": 2000,
-      "caption": "Hood up."
+      "caption": "The job it was built for: asking a question without walking back to the manual or touching a phone with oily hands."
     },
     {
       "src": "/torq/action/torq-harness.jpg",
@@ -67,7 +67,7 @@
       "alt": "TorQ on a workbench surrounded by a loose automotive wiring harness, with a heat gun, electrical tape and wire cutters beside it",
       "width": 1500,
       "height": 2000,
-      "caption": "On the bench with a wiring harness."
+      "caption": "It cannot see the harness yet. The camera streams to the dashboard, and a photo tool for Claude is designed but not built."
     },
     {
       "src": "/torq/torq-front-right.jpg",
@@ -75,7 +75,7 @@
       "alt": "TorQ from the front right against a white background: a matte black printed box body on two rubber tracks, with a webcam on a hinged arm above the lid and a wide slot across the upper front",
       "width": 2000,
       "height": 1500,
-      "caption": "Front right."
+      "caption": "The finished robot. Everything in black on the outside is Zach's enclosure, printed in PLA."
     },
     {
       "src": "/torq/torq-front.jpg",
@@ -83,7 +83,7 @@
       "alt": "TorQ from the front: black body between two tracks, a speaker grille panel across the lower front, a slot above it, and the webcam on its arm looking straight ahead",
       "width": 2000,
       "height": 1500,
-      "caption": "Front. The speaker sits behind the grille panel."
+      "caption": "The speaker sits behind the grille panel. On battery it used to reset on loud replies, so the volume is now capped in software."
     },
     {
       "src": "/torq/torq-open.jpg",
@@ -91,7 +91,7 @@
       "alt": "TorQ from the front with the lower front panel removed, showing the Raspberry Pi 5 with its cooling fan, the Arduino under it, and red, black and blue wiring inside the body",
       "width": 2000,
       "height": 1500,
-      "caption": "Front panel off: the Raspberry Pi 5 and the Arduino with its motor shield."
+      "caption": "Front panel off. The Raspberry Pi handles audio, the camera and commands. The Arduino and its motor shield are the only things wired to the motors."
     },
     {
       "src": "/torq/torq-front-left.jpg",
@@ -99,7 +99,7 @@
       "alt": "TorQ from the front left: the grille panel and upper slot on the front face, the ribbed left side of the body, and the left track in the foreground",
       "width": 2000,
       "height": 1500,
-      "caption": "Front left."
+      "caption": "The webcam is a Logitech C920 on a hinged arm, so it can be tilted up at the underside of a car."
     },
     {
       "src": "/torq/torq-side.jpg",
@@ -107,7 +107,7 @@
       "alt": "TorQ in side profile: the track with its drive wheels and idlers below, the ribbed side of the body above, and the webcam arm folded up over the lid",
       "width": 2000,
       "height": 1500,
-      "caption": "Side profile."
+      "caption": "Two 12 V gearmotors drive the tracks. One had a stripped gearbox, which first showed up as the left track running slow."
     },
     {
       "src": "/torq/torq-rear.jpg",
@@ -123,7 +123,7 @@
       "alt": "TorQ from the rear right: the curved back panel with its raised logo, the battery lead hanging below it, the ribbed right side of the body and the right track in the foreground",
       "width": 2000,
       "height": 1500,
-      "caption": "Rear right."
+      "caption": "The motor watchdog lives in the Arduino inside. If commands stop arriving for 300 ms the motors stop, whatever the Pi or the laptop is doing."
     }
   ],
   "clips": [
@@ -246,8 +246,7 @@
     ],
     "statsNote": "The 90 seconds is what we saw with the first version, not a logged measurement. About 1 second is Claude Haiku to first spoken words on the current build.",
     "intro": [
-      "TorQ is a small tracked robot for a home garage. You ask it a question while your hands are on a wrench, like \"what's the lug nut torque on my Civic?\", and it answers through a speaker. It remembers which vehicle you are working on and keeps job notes. You can also drive it from a browser dashboard.",
-      "Four of us built it. Diya and Spatika wrote the first version of the software, Zach designed and built the enclosure, and I did the electronics and the code it runs now.",
+      "TorQ is a small tracked robot for a home garage that answers car-repair questions out loud, so you can ask for a torque spec while your hands are on a wrench. Four of us built it over the fall of 2026: Diya and Spatika wrote the first version of the software, Zach designed and printed the enclosure, and I did the electronics and the code it runs now. I am a mechanic, and it exists because the information I need is always in a manual across the shop or on a phone I cannot touch with oily hands. A Raspberry Pi in the robot handles the microphone, speaker, camera and motors, a laptop on the same network runs the speech models and the Claude tool loop, and an Arduino stops the motors if commands stop arriving. It remembers which vehicle you are working on, drives from a browser dashboard, and starts answering about a second after you finish asking.",
       "The part I want an AI/ML reader to look at is the voice assistant: speech in, a streaming tool-use loop written directly against the Anthropic SDK, and speech out. The other thing worth a minute is how the software got from a 90 second wait to about one second, which is the section called \"Then and now\"."
     ],
     "sections": [
@@ -721,6 +720,64 @@
         }
       },
       {
+        "label": "Build",
+        "title": "From printed parts to a rolling chassis",
+        "body": [
+          "Before any of the software mattered, the robot had to roll. The chassis is 3D printed: a flat deck with a track pod on each side, and tracks assembled from individual links.",
+          "The electronics went on in the open first. The Arduino and motor shield, the Raspberry Pi, the webcam and the battery sat on the bare deck while I got it driving and got the camera feed onto the dashboard. Zach's enclosure went on after that."
+        ],
+        "imageLayout": "three",
+        "images": [
+          {
+            "src": "/torq/process/printer.jpg",
+            "alt": "A Prusa i3 printer partway through a job, with three copper-coloured chassis parts on the bed and the screen reading 73 percent",
+            "width": 746,
+            "height": 1002,
+            "caption": "The job on the screen is called axle-notched-NEW. The name gives away that this was not the first version of the axle part."
+          },
+          {
+            "src": "/torq/process/track-links.jpg",
+            "alt": "Loose black track links on a workbench beside two zip bags full of them",
+            "width": 872,
+            "height": 598,
+            "caption": "Every track is made of separate links like these, joined one at a time."
+          },
+          {
+            "src": "/torq/process/glue.jpg",
+            "alt": "The chassis standing on one track against a wall, behind a strip of tape on the bench that reads please do not touch, superglue",
+            "width": 492,
+            "height": 644,
+            "caption": "Left to set in a shared lab, with a note so that nobody would pick it up."
+          },
+          {
+            "src": "/torq/process/chassis.jpg",
+            "alt": "The bare chassis on a wooden table: a copper-coloured deck between two black track pods",
+            "width": 998,
+            "height": 750,
+            "caption": "The rolling chassis before any electronics. Everything else bolts to this deck."
+          },
+          {
+            "src": "/torq/process/parts.jpg",
+            "alt": "The chassis on a workbench with a 3S lithium battery, its charger and a boxed Arduino motor shield in front of it",
+            "width": 940,
+            "height": 706,
+            "caption": "The drive parts before wiring: a 3S, 2200 mAh pack and the Arduino motor shield that sits between the Arduino and the two motors."
+          }
+        ],
+        "videos": [
+          {
+            "src": "/torq/clips/clip-3713.mp4",
+            "poster": "/torq/clips/clip-3713.jpg",
+            "caption": "Driving on a cutting mat in the lab with the boards still in the open, before the enclosure went on."
+          },
+          {
+            "src": "/torq/clips/clip-4177.mp4",
+            "poster": "/torq/clips/clip-4177.jpg",
+            "caption": "On a table with its camera feed on the laptop dashboard, before the enclosure went on."
+          }
+        ]
+      },
+      {
         "label": "Enclosure",
         "title": "The body Zach built",
         "body": [
@@ -734,7 +791,7 @@
             "alt": "TorQ from the front: black body between two tracks, a speaker grille panel across the lower front, a slot above it, and the webcam on its arm looking straight ahead",
             "width": 2000,
             "height": 1500,
-            "caption": "Front. The speaker sits behind the grille panel."
+            "caption": "The speaker sits behind the grille panel. On battery it used to reset on loud replies, so the volume is now capped in software."
           },
           {
             "src": "/torq/torq-open.jpg",
@@ -742,7 +799,7 @@
             "alt": "TorQ from the front with the lower front panel removed, showing the Raspberry Pi 5 with its cooling fan, the Arduino under it, and red, black and blue wiring inside the body",
             "width": 2000,
             "height": 1500,
-            "caption": "Front panel off: the Raspberry Pi 5 and the Arduino with its motor shield."
+            "caption": "Front panel off. The Raspberry Pi handles audio, the camera and commands. The Arduino and its motor shield are the only things wired to the motors."
           },
           {
             "src": "/torq/torq-rear.jpg",
@@ -758,7 +815,7 @@
             "alt": "TorQ from the rear right: the curved back panel with its raised logo, the battery lead hanging below it, the ribbed right side of the body and the right track in the foreground",
             "width": 2000,
             "height": 1500,
-            "caption": "Rear right."
+            "caption": "The motor watchdog lives in the Arduino inside. If commands stop arriving for 300 ms the motors stop, whatever the Pi or the laptop is doing."
           }
         ]
       },
@@ -785,6 +842,16 @@
         "body": [
           "On the first bench test the left track ran slower than the right. The motor shield's current-sense pins showed the left motor drawing about 1.5 to 2 times the current of the right at the same PWM, and stalling at 30% power. That pointed at mechanical drag and away from software. The cause turned out to be a stripped gearbox in the left motor.",
           "Loud replies made the USB speaker brown out and reset on battery power, which showed up in the kernel log as USB disconnects. The fix is a software volume cap that is re-applied before every reply."
+        ]
+      },
+      {
+        "label": "Hindsight",
+        "title": "What I would do differently, and what I would do again",
+        "body": [
+          "Differently: I would decide what has to run on the robot before writing any software. The first version put nearly everything on the Pi, and most of the rewrite was moving that work off it.",
+          "I would log response times from the first day. The 90 second figure for the first version is what we saw, not something we measured, and I would rather have the number.",
+          "I would test each motor on its own before building around it. The slow left track could have been a software problem, and it took the current readings to show it was a stripped gearbox.",
+          "Again: I would pick a problem I actually have, and I would keep the motor stop logic in firmware, where no model and no network can get in its way."
         ]
       },
       {
@@ -1486,18 +1553,6 @@
     "300 ms firmware watchdog"
   ],
   "mediaPlacement": "intro",
-  "clipsArchived": [
-    {
-      "src": "/torq/clips/clip-3713.mp4",
-      "poster": "/torq/clips/clip-3713.jpg",
-      "caption": "Driving on a cutting mat in the lab, before the enclosure went on."
-    },
-    {
-      "src": "/torq/clips/clip-4177.mp4",
-      "poster": "/torq/clips/clip-4177.jpg",
-      "caption": "On a table with its camera feed on the laptop, before the enclosure went on."
-    }
-  ],
   "deck": {
     "title": "TorQ: final presentation",
     "duration": "About 10 minutes",
